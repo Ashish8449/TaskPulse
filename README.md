@@ -44,7 +44,9 @@ This repo includes a `render.yaml` Blueprint that provisions all three pieces on
 1. Push this repo to GitHub.
 2. In the [Render dashboard](https://dashboard.render.com), click **New > Blueprint** and point it at the repo. Render reads `render.yaml` and creates `taskpulse-db`, `taskpulse-api`, and `taskpulse-web` automatically.
 3. The API's `ConnectionStrings__DefaultConnection` and `Jwt__Secret` are wired up for you (`fromDatabase` / `generateValue`); migrations run automatically on first boot.
-4. If Render assigns different URLs than `taskpulse-api.onrender.com` / `taskpulse-web.onrender.com` (names were taken), update `Cors__AllowedOrigins__0` on the API service and `VITE_API_BASE_URL` on the web service in the Render dashboard to match, then redeploy.
+4. If Render assigns different URLs than `taskpulse-api.onrender.com` / `taskpulse-web.onrender.com` (names were taken — `onrender.com` subdomains are global, not per-account, so a service name can collide with a *different person's* unrelated app), update `Cors__AllowedOrigins__0` in `render.yaml` and `VITE_API_BASE_URL` to the real assigned URLs, then push. Render's Blueprint sync re-applies `render.yaml`'s env vars on the next deploy.
+
+**"Getting a CORS error" after deploy almost always means this, not an actual CORS misconfiguration:** check the browser's network tab for which host the failing request actually went to. If it's not your real `taskpulse-api-*.onrender.com` URL, the frontend was built with a stale/wrong `VITE_API_BASE_URL` — since Vite bakes env vars in at build time, fix the value and trigger a rebuild (env var changes alone don't rebuild a static site).
 
 Notes: the free web service spins down after 15 minutes idle, so the first request after a break takes 30-50s to cold-start; the free Postgres instance expires after 90 days unless upgraded.
 

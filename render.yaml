@@ -32,7 +32,7 @@ services:
     staticPublishPath: ./dist
     envVars:
       - key: VITE_API_BASE_URL
-        value: https://taskpulse-api.onrender.com
+        value: https://taskpulse-api-dvan.onrender.com
     routes:
       - type: rewrite
         source: /*
