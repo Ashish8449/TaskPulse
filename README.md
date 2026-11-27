@@ -2,6 +2,20 @@
 
 A full-stack project & team collaboration platform — React 18 + TypeScript on the frontend, ASP.NET Core 8 on the backend. Teams create projects, track tasks on a Kanban board, and see changes from teammates in real time via SignalR.
 
+## Live demo
+
+- **App:** https://taskpulse-web.onrender.com
+- **API / Swagger:** https://taskpulse-api-dvan.onrender.com/swagger
+
+| Role | Email | Password |
+|---|---|---|
+| Admin | `demo@taskpulse.dev` | `Demo12345!` |
+| Member | `member@taskpulse.dev` | `8d$wguK!cUTQ` |
+
+Pre-seeded with a sample org ("Acme Studio"), 3 projects, and 18 tasks across every board column so there's something to look at right away. This is a shared public demo account — feel free to poke around, create/edit/drag tasks, etc., but don't rely on anything you put in it sticking around.
+
+Hosted on Render's free tier, so the API spins down after 15 minutes idle — the first request after a break can take 30-50s to wake up.
+
 ## Stack
 
 **Backend** — ASP.NET Core 8 Web API, Clean Architecture (Domain / Application / Infrastructure / Api), CQRS with MediatR, EF Core 8 + PostgreSQL (Npgsql), ASP.NET Identity, JWT access/refresh token auth, role-based authorization (Admin/Member), SignalR, xUnit + Moq + FluentAssertions.
