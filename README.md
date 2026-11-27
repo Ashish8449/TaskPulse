@@ -4,11 +4,11 @@ A full-stack project & team collaboration platform — React 18 + TypeScript on 
 
 ## Stack
 
-**Backend** — ASP.NET Core 8 Web API, Clean Architecture (Domain / Application / Infrastructure / Api), CQRS with MediatR, EF Core 8 + SQL Server, ASP.NET Identity, JWT access/refresh token auth, role-based authorization (Admin/Member), SignalR, xUnit + Moq + FluentAssertions.
+**Backend** — ASP.NET Core 8 Web API, Clean Architecture (Domain / Application / Infrastructure / Api), CQRS with MediatR, EF Core 8 + PostgreSQL (Npgsql), ASP.NET Identity, JWT access/refresh token auth, role-based authorization (Admin/Member), SignalR, xUnit + Moq + FluentAssertions.
 
 **Frontend** — React 18, TypeScript, Vite, Redux Toolkit (session state), TanStack React Query (server state), React Router, Axios with automatic token refresh, `@microsoft/signalr`.
 
-**Infra** — Docker Compose (SQL Server + API + web), GitHub Actions CI (build, test, Docker image build).
+**Infra** — Docker Compose (PostgreSQL + API + web), GitHub Actions CI (build, test, Docker image build).
 
 ## Architecture
 
@@ -50,11 +50,11 @@ docker compose up --build
 
 ### Option B — run backend and frontend directly
 
-Requires the .NET 8 SDK, Node 20+, and a reachable SQL Server instance.
+Requires the .NET 8 SDK, Node 20+, and a reachable PostgreSQL instance.
 
 ```bash
-# 1. Start SQL Server (or point ConnectionStrings:DefaultConnection in appsettings.json at your own instance)
-docker run -d --name taskpulse-sql -e "ACCEPT_EULA=Y" -e "MSSQL_SA_PASSWORD=YourStrong!Passw0rd" -p 1433:1433 mcr.microsoft.com/mssql/server:2022-latest
+# 1. Start PostgreSQL (or point ConnectionStrings:DefaultConnection in appsettings.json at your own instance)
+docker run -d --name taskpulse-pg -e POSTGRES_PASSWORD=postgres -e POSTGRES_DB=taskpulse -p 5432:5432 postgres:16-alpine
 
 # 2. Run the API (applies EF Core migrations automatically on startup)
 cd backend
