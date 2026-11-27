@@ -1,0 +1,39 @@
+databases:
+  - name: taskpulse-db
+    databaseName: taskpulse
+    user: taskpulse
+    plan: free
+
+services:
+  - type: web
+    name: taskpulse-api
+    runtime: docker
+    dockerfilePath: ./backend/src/TaskPulse.Api/Dockerfile
+    dockerContext: ./backend
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: ASPNETCORE_ENVIRONMENT
+        value: Production
+      - key: ConnectionStrings__DefaultConnection
+        fromDatabase:
+          name: taskpulse-db
+          property: connectionString
+      - key: Jwt__Secret
+        generateValue: true
+      - key: Cors__AllowedOrigins__0
+        value: https://taskpulse-web.onrender.com
+
+  - type: web
+    name: taskpulse-web
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    staticPublishPath: ./dist
+    envVars:
+      - key: VITE_API_BASE_URL
+        value: https://taskpulse-api.onrender.com
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html

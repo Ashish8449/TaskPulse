@@ -16,7 +16,9 @@ FROM mcr.microsoft.com/dotnet/aspnet:8.0 AS runtime
 WORKDIR /app
 COPY --from=build /app/publish .
 
-ENV ASPNETCORE_URLS=http://+:8080
 EXPOSE 8080
 
-ENTRYPOINT ["dotnet", "TaskPulse.Api.dll"]
+# Bind to $PORT when the host injects one (e.g. Render), otherwise default to 8080
+# (what docker-compose maps). Dockerfile ENV can't expand a runtime-only variable,
+# so this is done via a shell-form entrypoint instead.
+ENTRYPOINT ["sh", "-c", "ASPNETCORE_URLS=http://+:${PORT:-8080} dotnet TaskPulse.Api.dll"]

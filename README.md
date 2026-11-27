@@ -37,6 +37,17 @@ Every signup creates a new `Organization`. All domain data (`Project`, `BoardTas
 
 Task create/update/delete commands publish to a SignalR hub (`/hubs/board`) scoped to a `project-{id}` group. The frontend joins the group for the open board and merges incoming events straight into the React Query cache, so every connected teammate sees changes immediately without polling.
 
+## Deploying (free) on Render
+
+This repo includes a `render.yaml` Blueprint that provisions all three pieces on Render's free tier: a free PostgreSQL instance, a Docker web service for the API, and a static site for the frontend.
+
+1. Push this repo to GitHub.
+2. In the [Render dashboard](https://dashboard.render.com), click **New > Blueprint** and point it at the repo. Render reads `render.yaml` and creates `taskpulse-db`, `taskpulse-api`, and `taskpulse-web` automatically.
+3. The API's `ConnectionStrings__DefaultConnection` and `Jwt__Secret` are wired up for you (`fromDatabase` / `generateValue`); migrations run automatically on first boot.
+4. If Render assigns different URLs than `taskpulse-api.onrender.com` / `taskpulse-web.onrender.com` (names were taken), update `Cors__AllowedOrigins__0` on the API service and `VITE_API_BASE_URL` on the web service in the Render dashboard to match, then redeploy.
+
+Notes: the free web service spins down after 15 minutes idle, so the first request after a break takes 30-50s to cold-start; the free Postgres instance expires after 90 days unless upgraded.
+
 ## Running locally
 
 ### Option A — Docker Compose (simplest)
